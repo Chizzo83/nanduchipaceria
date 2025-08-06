@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ñandú Chipacería</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #a3cccd;
+      color: #3e4a3c;
+      padding-bottom: 60px; /* espacio para la banda fija */
+    }
+    header {
+      background-color: #a3cccd;
+      padding: 20px;
+      text-align: center;
+    }
+    header img {
+      max-width: 340px;
+    }
+    header h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 2em;
+      margin-top: 2px;
+      color: #3e4a3c;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .main {
+      display: flex;
+      gap: 20px;
+      flex-direction: row;
+    }
+    .productos, .carrito {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .producto {
+      margin-bottom: 20px;
+    }
+    select, input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 10px;
+      background-color: #91c9a5;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: hand;
+      font-size: 1em;
+      width: 100%;
+      transition: background-color 0.3s;
+    }
+    button.habilitado {
+      cursor: pointer;
+      background-color: #6fb487;
+    }
+    .item-carrito {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      padding: 10px 0;
+    }
+    .item-carrito button {
+      background-color: #e96d6d;
+      padding: 6px 12px;
+      font-size: 0.9em;
+      width: auto;
+    }
+    .total {
+      font-weight: bold;
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+    .banda-resumen {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #3e4a3c;
+      color: white;
+      padding: 10px 20px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1em;
+      z-index: 1000;
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.2);
+    }
+    @media (max-width: 768px) {
+      .main {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+<img alt="Ñandú Chipacería" src="logo-blanco.png"/>
+<h1>llevate tus chipas calentitos y recién salidos del horno siempre</h1>
+</header>
+<div class="container">
+<div class="main">
+<div class="productos">
+<h2>Calientes</h2>
+<div class="producto">
+<label>Chipa Clásico</label>
+<select onchange="actualizarProducto('Chipa Clásico', this.value, 19600)">
+<option value="">Elegir cantidad</option>
+<option value="0.25">1/4 Kg</option>
+<option value="0.5">1/2 Kg</option>
+<option value="1">1 Kg</option>
+<option value="2">2 Kg</option>
+<option value="3">3 Kg</option>
+<option value="5">5 Kg</option>
+</select>
+</div>
+<div class="producto">
+<label>Chipa de Salame</label>
+<select onchange="actualizarProducto('Chipa de Salame', this.value, 23600)">
+<option value="">Elegir cantidad</option>
+<option value="0.25">1/4 Kg</option>
+<option value="0.5">1/2 Kg</option>
+<option value="1">1 Kg</option>
+<option value="2">2 Kg</option>
+<option value="3">3 Kg</option>
+<option value="5">5 Kg</option>
+</select>
+</div>
+<div class="producto">
+<label>Chipa de Aceitunas</label>
+<select onchange="actualizarProducto('Chipa de Aceitunas', this.value, 23600)">
+<option value="">Elegir cantidad</option>
+<option value="0.25">1/4 Kg</option>
+<option value="0.5">1/2 Kg</option>
+<option value="1">1 Kg</option>
+<option value="2">2 Kg</option>
+<option value="3">3 Kg</option>
+<option value="5">5 Kg</option>
+</select>
+</div>
+<div class="producto">
+<label>Chipa So’ó de Bondiola</label>
+<select onchange="actualizarProducto('Chipa So’ó Bondiola', this.value, 4000, true)">
+<option value="">Elegir cantidad</option>
+<option value="1">1 unidad</option>
+<option value="2">2 unidades</option>
+<option value="3">3 unidades</option>
+<option value="4">4 unidades</option>
+<option value="5">5 unidades</option>
+<option value="6">6 unidades</option>
+</select>
+</div>
+<div class="producto">
+<label>Chipa So’ó de Bondiola y Cheddar</label>
+<select onchange="actualizarProducto('Chipa So’ó Bondiola', this.value, 4500, true)">
+<option value="">Elegir cantidad</option>
+<option value="1">1 unidad</option>
+<option value="2">2 unidades</option>
+<option value="3">3 unidades</option>
+<option value="4">4 unidades</option>
+<option value="5">5 unidades</option>
+<option value="6">6 unidades</option>
+</select>
+</div>
+<div class="producto">
+<label>Chipa So’ó Veggie</label>
+<select onchange="actualizarProducto('Chipa So’ó Veggie', this.value, 4000, true)">
+<option value="">Elegir cantidad</option>
+<option value="1">1 unidad</option>
+<option value="2">2 unidades</option>
+<option value="3">3 unidades</option>
+<option value="4">4 unidades</option>
+<option value="5">5 unidades</option>
+<option value="6">6 unidades</option>
+</select>
+</div>
+</div>
+<div class="productos">
+  <h2>Congelados</h2>
+  <div class="producto">
+    <label>Chipa Clásico Congelado</label>
+    <select onchange="actualizarProducto('Chipa Clásico Congelado', this.value, 19600)">
+      <option value="">Elegir cantidad</option>
+      <option value="0.5">1/2 Kg</option>
+      <option value="1">1 Kg</option>
+      <option value="2">2 Kg</option>
+      <option value="3">3 Kg</option>
+      <option value="5">5 Kg</option>
+    </select>
+  </div>
+  <div class="producto">
+    <label>Chipa de Salame Congelado</label>
+    <select onchange="actualizarProducto('Chipa de Salame Congelado', this.value, 23600)">
+      <option value="">Elegir cantidad</option>
+      <option value="0.5">1/2 Kg</option>
+      <option value="1">1 Kg</option>
+      <option value="2">2 Kg</option>
+      <option value="3">3 Kg</option>
+      <option value="5">5 Kg</option>
+    </select>
+  </div>
+  <div class="producto">
+<label>Chipa de Aceitunas Congelado</label>
+<select onchange="actualizarProducto('Chipa de Aceitunas Congelado', this.value, 23600)">
+<option value="">Elegir cantidad</option>
+<option value="0.5">1/2 Kg</option>
+<option value="1">1 Kg</option>
+<option value="2">2 Kg</option>
+<option value="3">3 Kg</option>
+<option value="5">5 Kg</option>
+</select>
+</div>
+<div class="producto">
+<label>Chipa So’ó de Bondiola Congelado</label>
+<select onchange="actualizarProducto('Chipa So’ó Bondiola Congelado', this.value, 4000, true)">
+<option value="">Elegir cantidad</option>
+<option value="2">2 unidades</option>
+<option value="4">4 unidades</option>
+<option value="6">6 unidades</option>
+</select>
+</div>
+<div class="producto">
+<label>Chipa So’ó de Bondiola y Cheddar Congelado</label>
+<select onchange="actualizarProducto('Chipa So’ó Bondiola Congelado', this.value, 4500, true)">
+<option value="">Elegir cantidad</option>
+<option value="2">2 unidades</option>
+<option value="4">4 unidades</option>
+<option value="6">6 unidades</option>
+</select>
+</div>
+  <div class="producto">
+    <label>Chipa So’ó Veggie Congelado</label>
+    <select onchange="actualizarProducto('Chipa So’ó Veggie Congelado', this.value, 4000, true)">
+      <option value="">Elegir cantidad</option>
+      <option value="2">2 unidades</option>
+      <option value="4">4 unidades</option>
+      <option value="6">6 unidades</option>
+    </select>
+  </div>
+</div>
+<div class="carrito">
+<h2>Carrito</h2>
+<div id="carritoItems"></div>
+<div class="total" id="totalCarrito">Total: $0</div>
+<div class="formulario">
+<h3>Finalizar Pedido</h3>
+<label>Nombre</label>
+<input id="nombre" required="" type="text"/>
+<label>Teléfono</label>
+<input id="telefono" required="" type="tel"/>
+<label>Email (opcional)</label>
+<input id="email" type="email"/>
+<label>Fecha de retiro</label>
+<input id="fecha" required="" type="date"/>
+<label>Hora de retiro</label>
+<input id="hora" required="" type="time"/>
+<p style="font-size: 0.9em; color: #666; margin-top: 5px;">
+            Los pedidos serán válidos desde 30 minutos después del horario actual y hasta dentro de los 3 días posteriores. Lunes a Viernes de 10:00 a 18:00.
+          </p>
+<label>Método de pago</label>
+<select id="pago" required="">
+<option value="">Seleccionar</option>
+<option value="Mercado Pago">Mercado Pago</option>
+<option value="Tarjeta">Tarjeta de débito / crédito</option>
+<option value="Efectivo">Efectivo</option>
+</select>
+<button disabled="" id="botonEnviar" onclick="enviarPedido()">Enviar pedido</button>
+</div>
+</div>
+</div>
+</div>
+<div class="banda-resumen" id="bandaResumen">
+<div id="resumenProductos">0 productos</div>
+<div id="resumenTotal">Total: $0</div>
+</div>
+<script>
+    const carrito = {};
+    const itemsContainer = document.getElementById('carritoItems');
+    const totalContainer = document.getElementById('totalCarrito');
+    const botonEnviar = document.getElementById('botonEnviar');
+
+    function actualizarProducto(nombre, cantidad, precio, esUnidad = false) {
+      cantidad = parseFloat(cantidad);
+      if (cantidad === 0 || isNaN(cantidad)) {
+        delete carrito[nombre];
+      } else {
+        carrito[nombre] = { cantidad, precio, esUnidad };
+      }
+      renderCarrito();
+    }
+
+    function renderCarrito() {
+      itemsContainer.innerHTML = '';
+      let total = 0;
+      let cantidadItems = 0;
+      for (const nombre in carrito) {
+        const item = carrito[nombre];
+        const subtotal = item.cantidad * item.precio;
+        total += subtotal;
+        cantidadItems++;
+        const div = document.createElement('div');
+        div.className = 'item-carrito';
+        div.innerHTML = `
+          <span>${nombre} (${item.cantidad}${item.esUnidad ? ' unid.' : ' Kg'})</span>
+          <span>$${subtotal.toLocaleString()}</span>
+          <button onclick="eliminarItem('${nombre}')">x</button>
+        `;
+        itemsContainer.appendChild(div);
+      }
+      totalContainer.innerText = `Total: $${total.toLocaleString()}`;
+
+      const banda = document.getElementById('bandaResumen');
+      const resumenProd = document.getElementById('resumenProductos');
+      const resumenTotal = document.getElementById('resumenTotal');
+      if (cantidadItems > 0) {
+        banda.style.display = 'flex';
+        resumenProd.innerText = `${cantidadItems} producto${cantidadItems > 1 ? 's' : ''}`;
+        resumenTotal.innerText = `Total: $${total.toLocaleString()}`;
+      } else {
+        banda.style.display = 'none';
+      }
+
+      validarFormulario();
+    }
+
+    function eliminarItem(nombre) {
+      delete carrito[nombre];
+      renderCarrito();
+    }
+
+    function validarFormulario() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const fecha = document.getElementById('fecha').value;
+      const hora = document.getElementById('hora').value;
+      const pago = document.getElementById('pago').value;
+      const ahora = new Date();
+      const seleccion = new Date(`${fecha}T${hora}`);
+      const maxFecha = new Date();
+      maxFecha.setDate(maxFecha.getDate() + 3);
+
+      const habilitado = (
+        nombre && telefono && fecha && hora && pago &&
+        seleccion.getTime() > ahora.getTime() + 30 * 60000 &&
+        seleccion.getTime() <= maxFecha.getTime() &&
+        seleccion.getHours() >= 10 && seleccion.getHours() <= 18 &&
+        seleccion.getDay() >= 1 && seleccion.getDay() <= 5
+      );
+
+      botonEnviar.disabled = !habilitado;
+      botonEnviar.classList.toggle('habilitado', habilitado);
+    }
+
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('change', validarFormulario);
+    });
+
+    function enviarPedido() {
+      if (!botonEnviar.disabled) {
+        const nombre = document.getElementById('nombre').value.trim();
+        const telefono = document.getElementById('telefono').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const fecha = document.getElementById('fecha').value;
+        const hora = document.getElementById('hora').value;
+        const pago = document.getElementById('pago').value;
+
+        let mensaje = `Hola Ñandú Chipacería!%0AQuiero hacer un pedido:%0A`;
+        for (const nombreProducto in carrito) {
+          const item = carrito[nombreProducto];
+          mensaje += `• ${nombreProducto}: ${item.cantidad}${item.esUnidad ? ' unid.' : ' Kg'}%0A`;
+        }
+
+        mensaje += `%0ATotal: ${totalContainer.innerText.replace('Total: ', '')}`;
+        mensaje += `%0A%0ADatos del cliente:%0A• Nombre: ${nombre}%0A• Tel: ${telefono}`;
+        if (email) mensaje += `%0A• Email: ${email}`;
+        mensaje += `%0A• Retiro: ${fecha} a las ${hora}`;
+        mensaje += `%0A• Pago: ${pago}`;
+
+        const numero = '1165465111';
+        const url = `https://wa.me/549${numero}?text=${mensaje}`;
+        window.open(url, '_blank');
+      }
+    }
+  </script>
+</body>
+</html>
